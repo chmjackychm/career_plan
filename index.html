@@ -1,0 +1,947 @@
+<html lang="zh-CN"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>你的职场人格图鉴</title>
+    <!-- Tailwind CSS v3 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- html2canvas for saving result as image -->
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <!-- Google Fonts - Noto Sans SC -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&amp;display=swap" rel="stylesheet">
+    <!-- 统一的 Tailwind 配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#FFFFFF',
+                        secondary: '#CCCCCC',
+                        dark: '#111111',
+                        light: '#F5F5F5',
+                    },
+                    fontFamily: {
+                        sans: ['Noto Sans SC', 'Inter', 'system-ui', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-in-out',
+                        'slide-in': 'slideIn 0.5s ease-in-out',
+                        'scale-in': 'scaleIn 0.3s ease-in-out',
+                        'pulse-slow': 'pulseSlow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'ping-slow': 'pingSlow 3s cubic-bezier(0, 0, 0.2, 1) infinite',
+                        'scroll-left': 'scrollLeft 30s linear infinite',
+                        'scroll-right': 'scrollRight 30s linear infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideIn: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        scaleIn: {
+                            '0%': { transform: 'scale(0.95)', opacity: '0' },
+                            '100%': { transform: 'scale(1)', opacity: '1' },
+                        },
+                        pulseSlow: {
+                            '0%, 100%': { opacity: '1' },
+                            '50%': { opacity: '0.4' },
+                        },
+                        pingSlow: {
+                            '0%': { transform: 'scale(1)', opacity: '1' },
+                            '75%, 100%': { transform: 'scale(2)', opacity: '0' },
+                        },
+                        scrollLeft: {
+                            '0%': { transform: 'translateX(0)' },
+                            '100%': { transform: 'translateX(-50%)' },
+                        },
+                        scrollRight: {
+                            '0%': { transform: 'translateX(-50%)' },
+                            '100%': { transform: 'translateX(0)' },
+                        },
+                    },
+                    boxShadow: {
+                        'custom': '0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            }
+            .bg-gradient-radial {
+                background-image: radial-gradient(circle, var(--tw-gradient-stops));
+            }
+            .transition-all-300 {
+                transition: all 300ms ease-in-out;
+            }
+            .card-hover {
+                @apply transition-all duration-300 hover:shadow-lg hover:-translate-y-1;
+            }
+            .btn-primary {
+                @apply relative overflow-hidden rounded-lg p-[1px] bg-transparent;
+            }
+            .btn-primary-inner {
+                @apply relative px-6 py-3 bg-black/40 backdrop-blur-sm rounded-lg border border-gray-700 text-white font-medium tracking-wide;
+            }
+            .btn-secondary {
+                @apply relative overflow-hidden rounded-lg p-[1px] bg-transparent;
+            }
+            .btn-secondary-inner {
+                @apply relative px-6 py-3 bg-white/10 backdrop-blur-sm rounded-lg border border-gray-600 text-gray-300 font-medium tracking-wide;
+            }
+            .progress-bar {
+                @apply h-1 bg-gray-700 rounded-full overflow-hidden;
+            }
+            .progress-value {
+                @apply h-full bg-white rounded-full transition-all duration-300;
+            }
+            .option-card {
+                @apply flex items-start p-4 border border-gray-700 rounded-xl cursor-pointer transition-all duration-300 hover:border-white hover:bg-white/5 hover:shadow-sm;
+            }
+            .option-card.selected {
+                @apply border-white bg-white/10 shadow-sm;
+            }
+            .result-card {
+                @apply bg-black/40 backdrop-blur-sm rounded-2xl border border-gray-800 p-8 animate-scale-in;
+            }
+            .glass-effect {
+                @apply bg-black/40 backdrop-blur-sm border border-gray-800;
+            }
+            .status-indicator {
+                @apply h-3 w-3 rounded-full bg-white animate-pulse-slow;
+            }
+            .status-indicator-ping {
+                @apply absolute inset-0 h-3 w-3 rounded-full bg-white/30 animate-ping-slow;
+            }
+            .animate-scroll-left {
+                animation: scrollLeft 30s linear infinite;
+            }
+            .animate-scroll-right {
+                animation: scrollRight 30s linear infinite;
+            }
+            .scroll-container {
+                @apply relative w-full max-w-screen-xl mx-auto overflow-hidden py-4;
+            }
+            .scroll-mask-left {
+                @apply absolute left-0 top-0 h-full w-16 bg-gradient-to-r from-black to-transparent z-10;
+            }
+            .scroll-mask-right {
+                @apply absolute right-0 top-0 h-full w-16 bg-gradient-to-l from-black to-transparent z-10;
+            }
+        }
+    </style>
+</head>
+<body class="bg-black text-white min-h-screen font-sans">
+    <!-- 页面容器 -->
+    <div id="app" class="max-w-md mx-auto px-4 py-8 md:py-12">
+        <!-- 首页 -->
+        <section id="landing-page" class="animate-fade-in">
+            <!-- 状态指示灯 -->
+            <div class="flex items-center gap-3 mb-8">
+                <div class="relative">
+                    <div class="status-indicator"></div>
+                    <div class="status-indicator-ping"></div>
+                </div>
+                <span class="text-sm text-gray-400">系统活动中</span>
+            </div>
+            
+            <!-- 主视觉 -->
+            <div class="relative mb-12 overflow-hidden rounded-xl">
+                <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/8586a5fef30b4334bb26d1c9e9b13701~tplv-a9rns2rl98-image.image?rcl=20251022150426DF476FCA9130B8CA694E&amp;rk3s=8e244e95&amp;rrcfp=f06b921b&amp;x-expires=1763708703&amp;x-signature=85k2vMulBH94l5xT8yEPJWp8AoY%3D" alt="职业探索" class="w-full h-auto grayscale hover:grayscale-0 transition-all duration-700">
+            </div>
+            
+            <!-- 标题和描述 -->
+            <h1 class="text-4xl font-bold mb-6">你的职场人格图鉴</h1>
+            <p class="text-xl text-gray-400 mb-12">超过万职场人都在测！3分钟找到你的天选职业</p>
+            
+            <!-- 无限滚动标签 -->
+            <div class="scroll-container mb-12">
+                <div class="scroll-mask-left"></div>
+                <div class="flex animate-scroll-left">
+                    <div class="flex gap-4 whitespace-nowrap pr-4">
+                        <span class="px-4 py-2 rounded-full border border-gray-700 text-gray-400">职业测试</span>
+                        <span class="px-4 py-2 rounded-full border border-gray-700 text-gray-400">人格分析</span>
+                        <span class="px-4 py-2 rounded-full border border-gray-700 text-gray-400">职业规划</span>
+                        <span class="px-4 py-2 rounded-full border border-gray-700 text-gray-400">自我认知</span>
+                        <span class="px-4 py-2 rounded-full border border-gray-700 text-gray-400">职场发展</span>
+                    </div>
+                    <div class="flex gap-4 whitespace-nowrap pr-4">
+                        <span class="px-4 py-2 rounded-full border border-gray-700 text-gray-400">职业测试</span>
+                        <span class="px-4 py-2 rounded-full border border-gray-700 text-gray-400">人格分析</span>
+                        <span class="px-4 py-2 rounded-full border border-gray-700 text-gray-400">职业规划</span>
+                        <span class="px-4 py-2 rounded-full border border-gray-700 text-gray-400">自我认知</span>
+                        <span class="px-4 py-2 rounded-full border border-gray-700 text-gray-400">职场发展</span>
+                    </div>
+                </div>
+                <div class="scroll-mask-right"></div>
+            </div>
+            
+            <!-- 特点列表 -->
+            <div class="flex flex-col space-y-4 w-full mb-12">
+                <p class="text-gray-400 text-sm flex items-center">
+                    <span class="w-2 h-2 bg-white rounded-full mr-3"></span>
+                    基于霍兰德职业兴趣理论
+                </p>
+                <p class="text-gray-400 text-sm flex items-center">
+                    <span class="w-2 h-2 bg-white rounded-full mr-3"></span>
+                    12道精心设计的情景题
+                </p>
+                <p class="text-gray-400 text-sm flex items-center">
+                    <span class="w-2 h-2 bg-white rounded-full mr-3"></span>
+                    生成专属职场人格代码
+                </p>
+                <p class="text-gray-400 text-sm flex items-center">
+                    <span class="w-2 h-2 bg-white rounded-full mr-3"></span>
+                    获取个性化职业发展建议
+                </p>
+            </div>
+            
+            <!-- 开始测试按钮 -->
+            <button id="start-test" class="btn-primary w-full">
+                <!-- 发光边框层 -->
+                <div class="absolute inset-0 bg-gradient-to-br from-gray-600/80 to-gray-700/80 backdrop-blur-lg">
+                    <!-- 右上角发光效果 -->
+                    <div class="absolute -top-4 -right-4 h-12 w-12 rounded-full bg-white/40 blur-md transition-all duration-300 group-hover:h-16 group-hover:w-16 group-hover:bg-white/60"></div>
+                    <!-- 左下角发光效果 -->
+                    <div class="absolute -bottom-6 -left-4 h-10 w-10 rounded-full bg-white/30 blur-md transition-all duration-300 group-hover:h-14 group-hover:w-14 group-hover:bg-white/50"></div>
+                </div>
+
+                <!-- 按钮内容 -->
+                <div class="btn-primary-inner">
+                    <span class="relative z-10">开始测试</span>
+                </div>
+            </button>
+        </section>
+
+        <!-- 答题页 -->
+        <section id="question-page" class="hidden animate-fade-in">
+            <!-- 进度条 -->
+            <div class="mb-8">
+                <div class="flex justify-between text-sm text-gray-400 mb-2">
+                    <span>问题 <span id="current-question">1</span>/12</span>
+                    <span id="progress-percentage">8%</span>
+                </div>
+                <div class="progress-bar">
+                    <div id="progress-bar-fill" class="progress-value" style="width: 8%"></div>
+                </div>
+            </div>
+
+            <!-- 问题卡片 -->
+            <div id="question-card" class="glass-effect rounded-2xl p-6 mb-8 animate-scale-in">
+                <h2 id="question-text" class="text-xl font-bold mb-2"></h2>
+                <p id="question-description" class="text-gray-400 text-base mb-6"></p>
+                <div id="options-container" class="space-y-4">
+                    <!-- 选项将通过JS动态生成 -->
+                </div>
+            </div>
+
+            <!-- 导航按钮 -->
+            <div class="flex justify-between">
+                <button id="prev-question" class="btn-secondary opacity-50 cursor-not-allowed" disabled="">
+                    <!-- 按钮内容 -->
+                    <div class="btn-secondary-inner">
+                        <span class="relative z-10"><i class="fa fa-arrow-left mr-2"></i>上一题</span>
+                    </div>
+                </button>
+                <button id="next-question" class="btn-primary">
+                    <!-- 发光边框层 -->
+                    <div class="absolute inset-0 bg-gradient-to-br from-gray-600/80 to-gray-700/80 backdrop-blur-lg">
+                        <!-- 右上角发光效果 -->
+                        <div class="absolute -top-4 -right-4 h-12 w-12 rounded-full bg-white/40 blur-md transition-all duration-300 group-hover:h-16 group-hover:w-16 group-hover:bg-white/60"></div>
+                        <!-- 左下角发光效果 -->
+                        <div class="absolute -bottom-6 -left-4 h-10 w-10 rounded-full bg-white/30 blur-md transition-all duration-300 group-hover:h-14 group-hover:w-14 group-hover:bg-white/50"></div>
+                    </div>
+
+                    <!-- 按钮内容 -->
+                    <div class="btn-primary-inner">
+                        <span class="relative z-10">下一题<i class="fa fa-arrow-right ml-2"></i></span>
+                    </div>
+                </button>
+            </div>
+        </section>
+
+        <!-- 结果页 -->
+        <section id="result-page" class="hidden animate-fade-in">
+            <!-- 状态指示灯 -->
+            <div class="flex items-center gap-3 mb-8">
+                <div class="relative">
+                    <div class="status-indicator"></div>
+                    <div class="status-indicator-ping"></div>
+                </div>
+                <span class="text-sm text-gray-400">分析完成</span>
+            </div>
+            
+            <!-- 结果海报 (可保存为图片) -->
+            <div id="result-poster" class="result-card mb-8">
+                <!-- 人格类型图片 -->
+                <div class="flex justify-center mb-8">
+                    <div class="relative w-48 h-48 overflow-hidden rounded-lg">
+                        <img id="personality-image" src="" alt="人格类型" class="w-full h-full object-cover grayscale">
+                    </div>
+                </div>
+                
+                <!-- 人格类型标题 -->
+                <div class="text-center mb-6">
+                    <h2 id="personality-title" class="text-2xl font-bold"></h2>
+                    <p id="personality-code" class="text-lg font-medium text-gray-400 mt-2"></p>
+                </div>
+                
+                <!-- 核心关键词 -->
+                <div class="flex justify-center flex-wrap gap-2 mb-8">
+                    <span id="keyword-1" class="px-3 py-1 bg-white/10 border border-gray-700 rounded-full text-sm"></span>
+                    <span id="keyword-2" class="px-3 py-1 bg-white/10 border border-gray-700 rounded-full text-sm"></span>
+                    <span id="keyword-3" class="px-3 py-1 bg-white/10 border border-gray-700 rounded-full text-sm"></span>
+                </div>
+                
+                <!-- 一句话金句 -->
+                <div class="text-center mb-8">
+                    <p id="personality-quote" class="text-gray-400 italic"></p>
+                </div>
+            </div>
+
+            <!-- 保存图片按钮 -->
+            <button id="save-image" class="btn-secondary w-full mb-8">
+                <!-- 按钮内容 -->
+                <div class="btn-secondary-inner">
+                    <span class="relative z-10"><i class="fa fa-download mr-2"></i>保存结果</span>
+                </div>
+            </button>
+
+            <!-- 详细文字解读 -->
+            <div class="result-card mb-8">
+                <h3 class="text-xl font-bold mb-6 flex items-center">
+                    <span class="w-1 h-6 bg-white mr-3"></span>
+                    你的职场超能力
+                </h3>
+                <ul id="strengths-list" class="list-disc list-inside space-y-3 text-gray-400 mb-8">
+                    <!-- 将通过JS动态生成 -->
+                </ul>
+
+                <h3 class="text-xl font-bold mb-6 flex items-center">
+                    <span class="w-1 h-6 bg-white mr-3"></span>
+                    给你的成长小贴士
+                </h3>
+                <ul id="tips-list" class="list-disc list-inside space-y-3 text-gray-400 mb-8">
+                    <!-- 将通过JS动态生成 -->
+                </ul>
+
+                <h3 class="text-xl font-bold mb-6 flex items-center">
+                    <span class="w-1 h-6 bg-white mr-3"></span>
+                    你的天选职业领域
+                </h3>
+                <p id="career-fields" class="text-gray-400 mb-8"></p>
+
+                <h3 class="text-xl font-bold mb-6 flex items-center">
+                    <span class="w-1 h-6 bg-white mr-3"></span>
+                    岗位"任意门"
+                </h3>
+                <div id="job-tags" class="flex flex-wrap gap-2 mb-8">
+                    <!-- 将通过JS动态生成 -->
+                </div>
+
+                <h3 class="text-xl font-bold mb-6 flex items-center">
+                    <span class="w-1 h-6 bg-white mr-3"></span>
+                    个性化代码解读
+                </h3>
+                <p id="code-interpretation" class="text-gray-400"></p>
+            </div>
+
+            <!-- 行动号召 -->
+            <div class="flex flex-col space-y-4">
+                <button id="follow-xhs" class="btn-primary w-full">
+                    <!-- 发光边框层 -->
+                    <div class="absolute inset-0 bg-gradient-to-br from-gray-600/80 to-gray-700/80 backdrop-blur-lg">
+                        <!-- 右上角发光效果 -->
+                        <div class="absolute -top-4 -right-4 h-12 w-12 rounded-full bg-white/40 blur-md transition-all duration-300 group-hover:h-16 group-hover:w-16 group-hover:bg-white/60"></div>
+                        <!-- 左下角发光效果 -->
+                        <div class="absolute -bottom-6 -left-4 h-10 w-10 rounded-full bg-white/30 blur-md transition-all duration-300 group-hover:h-14 group-hover:w-14 group-hover:bg-white/50"></div>
+                    </div>
+
+                    <!-- 按钮内容 -->
+                    <div class="btn-primary-inner">
+                        <span class="relative z-10"><i class="fa fa-user-plus mr-2"></i>关注我的小红书</span>
+                    </div>
+                </button>
+                <button id="restart-test" class="btn-secondary w-full">
+                    <!-- 按钮内容 -->
+                    <div class="btn-secondary-inner">
+                        <span class="relative z-10"><i class="fa fa-refresh mr-2"></i>再测一次</span>
+                    </div>
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // 问题数据
+        const questions = [
+            {
+                id: 1,
+                text: "开启一个新项目",
+                description: "老板甩来一个新项目，但只说了个大概方向，你会先？",
+                options: [
+                    { text: "找个懂行的前辈或工具，先把执行路径和可用资源摸清楚再说。", type: "R" },
+                    { text: "上网搜集大量行业报告和竞品分析，从理论和数据中找到破局点。", type: "I" }
+                ]
+            },
+            {
+                id: 2,
+                text: "做一份重要的汇报PPT",
+                description: "给大老板做汇报PPT，你最花心思的部分是？",
+                options: [
+                    { text: "保证整体设计风格、排版和动画效果惊艳，让人眼前一亮。", type: "A" },
+                    { text: "反复核对每一个数据和引用来源的准确性，确保内容万无一失。", type: "C" }
+                ]
+            },
+            {
+                id: 3,
+                text: "团队里有了新人",
+                description: "团队里来了一个新同事，你更愿意？",
+                options: [
+                    { text: "主动找他聊聊，带他熟悉环境和同事，让他尽快融入团队。", type: "S" },
+                    { text: "给他设定清晰的周目标和任务清单，让他快速上手，拿出结果。", type: "E" }
+                ]
+            },
+            {
+                id: 4,
+                text: "周末的放松方式",
+                description: "忙了一周，周末你更喜欢的“回血”方式是？",
+                options: [
+                    { text: "去看个展览、玩玩乐器或看一部冷门高分电影，滋养精神世界。", type: "A" },
+                    { text: "约上三五好友“开黑”打游戏，或者去玩一场需要策略的剧本杀。", type: "I" }
+                ]
+            },
+            {
+                id: 5,
+                text: "面对客户的抱怨",
+                description: "客户在群里抱怨合作项目出了问题，你的第一反应是？",
+                options: [
+                    { text: "先安抚客户情绪，告诉他“别担心，我们马上看”，营造积极的沟通氛围。", type: "S" },
+                    { text: "马上查看操作记录和数据，定位问题到底出在哪个环节。", type: "C" }
+                ]
+            },
+            {
+                id: 6,
+                text: "参与一次“头脑风暴”",
+                description: "公司组织“头脑风暴”会，你通常是？",
+                options: [
+                    { text: "那个点子最多、最天马行空，能给大家带来启发的人。", type: "A" },
+                    { text: "那个能快速抓住讨论重点，并推动大家达成共识、拿出方案的人。", type: "E" }
+                ]
+            },
+            {
+                id: 7,
+                text: "学习一项新技能",
+                description: "你想学一项新技能，比如剪视频，你会怎么开始？",
+                options: [
+                    { text: "先动手再说！下载一个App，随便拍点素材，边剪边摸索功能。", type: "R" },
+                    { text: "先不急！把B站上高赞的教程从头到尾刷一遍，做好笔记再开始。", type: "I" }
+                ]
+            },
+            {
+                id: 8,
+                text: "规划一次团建活动",
+                description: "让你来组织部门团建，你觉得最有成就感的是？",
+                options: [
+                    { text: "策划了一场别出心裁的活动，所有人都玩得很开心，团队凝聚力up！", type: "S" },
+                    { text: "成功用有限的预算，搞定了一切，还拿到了不少折扣，性价比超高！", type: "E" }
+                ]
+            },
+            {
+                id: 9,
+                text: "完成一项重复性工作",
+                description: "如果一项工作需要长期、重复地处理，你会？",
+                options: [
+                    { text: "建立一套标准化的SOP流程和检查清单，保证每次都高效且不出错。", type: "C" },
+                    { text: "琢磨一下有没有可能用Python写个脚本或找到某个工具，让它自动化。", type: "R" }
+                ]
+            },
+            {
+                id: 10,
+                text: "选择一个工作“抓手”",
+                description: "面对一个复杂的业务问题，你认为的有效“抓手”是？",
+                options: [
+                    { text: "找到并说服那个最关键的决策人（Key Person），让他来推动。", type: "E" },
+                    { text: "深入研究业务数据，用数据洞察来驱动下一步的行动方案。", type: "I" }
+                ]
+            },
+            {
+                id: 11,
+                text: "你更欣赏哪种同事？",
+                description: "你打心底里更欣赏哪种工作搭档？",
+                options: [
+                    { text: "靠谱踏实，话不多但活儿好，总能默默搞定一切技术难题。", type: "R" },
+                    { text: "积极主动，善于沟通，能把各方关系都处理得很好，是团队的润滑剂。", type: "S" }
+                ]
+            },
+            {
+                id: 12,
+                text: "项目复盘",
+                description: "项目结束后开复盘会，你最关注的是？",
+                options: [
+                    { text: "流程哪里不顺？文档哪里不规范？下次如何避免同样的问题。", type: "C" },
+                    { text: "我们的目标达成了吗？投入产出比（ROI）如何？这次最大的亮点是什么？", type: "E" }
+                ]
+            }
+        ];
+
+        // 结果数据
+        const results = {
+            R: {
+                title: "动手实干家",
+                emoji: "🛠️",
+                image: "https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/6aeda8cf81e84e4b886caf8fb8961a49~tplv-a9rns2rl98-image.image?rcl=20251022150426DF476FCA9130B8CA694E&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1763708718&x-signature=fEurSpxXdxNpPi7BfC5wCmakV%2Bc%3D",
+                quote: "你是相信“实践出真知”的行动派，喜欢用双手和身体去感知、创造和改变世界。",
+                keywords: ["务实", "可靠", "动手"],
+                strengths: [
+                    "超强执行力：你能快速将想法付诸实践，动手能力和运动协调能力出色。",
+                    "专注具体：你擅长处理有形的、明确的任务，不喜欢空谈。",
+                    "沉稳可靠：你在压力下能保持冷静，是值得信赖的执行者。"
+                ],
+                tips: [
+                    "有时你可能过于关注“怎么做”，而忽略了“为什么做”。试着多与团队沟通，理解任务背后的战略目标。",
+                    "在人际交往和沟通上可以更主动一些，你的专业技能值得被更多人看见。"
+                ],
+                fields: "工程技术、IT硬件、体育健康、户外工作、手工艺",
+                jobs: ["软件开发工程师", "机械工程师", "建筑师", "土木工程师", "汽车工程师", "测绘员", "外科医生", "牙医", "兽医", "健身教练", "物理治疗师", "消防员", "厨师/西点师", "摄影师", "珠宝工匠", "园艺师", "电工", "农民"]
+            },
+            I: {
+                title: "智慧探寻者",
+                emoji: "🔬",
+                image: "https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/31a3126d415c45a9a3bee4269ca56a81~tplv-a9rns2rl98-image.image?rcl=20251022150426DF476FCA9130B8CA694E&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1763708738&x-signature=H3aQJzm%2BtAawuTDMTcmplV80VVQ%3D",
+                quote: "你是天生的思考者和观察家，对世界充满好奇，热衷于钻研事物背后的原理和真相。",
+                keywords: ["逻辑", "分析", "好奇"],
+                strengths: [
+                    "深度思考：你拥有强大的逻辑分析和抽象思维能力，擅长处理复杂信息。",
+                    "精准洞察：你能发现别人忽略的细节和模式，提出独到见解。",
+                    "独立解决问题：你享受独立钻研的过程，能沉下心来攻克难题。"
+                ],
+                tips: [
+                    "警惕“分析瘫痪”，有时“完成”比“完美”更重要。学着在信息不完全时做出决策。",
+                    "你的想法非常有价值，但需要转化为他人能理解的语言。多练习公开表达和演讲。"
+                ],
+                fields: "科研、数据分析、金融、信息技术、医学、法律",
+                jobs: ["数据科学家", "算法工程师", "用户研究员(UXR)", "商业分析师(BA)", "市场研究员", "金融分析师(CFA)", "行业研究员", "策略顾问", "经济学家", "医生", "律师", "心理学家", "大学教授", "科学家", "侦探"]
+            },
+            A: {
+                title: "灵感创造家",
+                emoji: "🎨",
+                image: "https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/3a205ca33e7649fc8660fbf477c61604~tplv-a9rns2rl98-image.image?rcl=20251022150426DF476FCA9130B8CA694E&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1763708754&x-signature=q7Ske0YLCd8GvmKBzqKqluiPrBw%3D",
+                quote: "你是天马行空的梦想家和创造者，渴望通过文字、色彩、声音等形式来表达内心的情感和想象。",
+                keywords: ["创意", "直觉", "感性"],
+                strengths: [
+                    "非凡创造力：你总能想出新颖的点子，为工作注入活力和美感。",
+                    "敏锐的直觉：你对趋势和情感有天生的敏感度。",
+                    "表达欲强：你擅长用富有感染力的方式来呈现想法。"
+                ],
+                tips: [
+                    "创意需要落地才能产生价值。试着将你的想法与商业目标结合，并制定可行的执行计划。",
+                    "学会接受和应对规则与流程，这能帮助你的创意更好地实现。"
+                ],
+                fields: "设计、媒体、营销广告、文学艺术、时尚",
+                jobs: ["平面设计师", "UI/UX设计师", "室内设计师", "服装设计师", "动画师", "游戏原画师", "广告文案", "新媒体小编", "编剧", "作家", "记者", "博主/Vlogger", "品牌策划", "市场营销经理", "公关", "策展人", "经纪人"]
+            },
+            S: {
+                title: "热情赋能者",
+                emoji: "❤️",
+                image: "https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/cdbf0e36c86e48fc8b65b79c69b17a1b~tplv-a9rns2rl98-image.image?rcl=20251022150426DF476FCA9130B8CA694E&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1763708767&x-signature=vLOIP19bDmcyc7HN7vPNGI3aQz0%3D",
+                quote: "你是温暖的连接者和支持者，最大的快乐来自于帮助他人成长，并营造一个和谐、互信的氛围。",
+                keywords: ["关怀", "沟通", "协作"],
+                strengths: [
+                    "超强同理心：你能敏锐地感知他人的情绪和需求，是天生的倾听者。",
+                    "卓越的沟通协调能力：你是团队的“粘合剂”，擅长化解矛盾，促进合作。",
+                    "乐于助人：你发自内心地愿意为他人提供支持和帮助。"
+                ],
+                tips: [
+                    "要学会设立边界，避免因过度付出而消耗自己。关心他人的同时，别忘了关照自己的需求。",
+                    "在需要做出艰难决策或传递负面反馈时，要学习保持客观和坚定。"
+                ],
+                fields: "人力资源、教育培训、咨询、医疗健康、客户服务",
+                jobs: ["HRBP", "教师", "心理咨询师", "护士", "用户运营", "销售顾问", "猎头", "企业培训师", "客户成功经理(CSM)", "社群运营", "辅导员", "职业规划师", "社会工作者", "空乘人员", "酒店经理", "营养师"]
+            },
+            E: {
+                title: "天生领导者",
+                emoji: "🚀",
+                image: "https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/189f2c43e2704c60b64ef567ebbeec05~tplv-a9rns2rl98-image.image?rcl=20251022150426DF476FCA9130B8CA694E&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1763708781&x-signature=LHyLytaF%2FaJKCZB4XDdS4PRmKoc%3D",
+                quote: "你是充满活力的影响者和组织者，享受挑战，渴望通过领导和说服他人来实现宏伟的目标。",
+                keywords: ["雄心", "果断", "影响力"],
+                strengths: [
+                    "天生领导力：你能激励团队，并带领大家朝着共同的目标前进。",
+                    "出色的说服力：你善于言辞，能够自信地表达观点，影响他人决策。",
+                    "目标导向：你精力充沛，敢于冒险，为了达成目标会不懈努力。"
+                ],
+                tips: [
+                    "学会倾听不同意见，尤其是在做决策时。一个人的远见结合团队的智慧，才能走得更远。",
+                    "多关注过程和细节，避免因过于追求结果而忽略了执行中的风险。"
+                ],
+                fields: "管理、市场营销、销售、公共关系、创业",
+                jobs: ["项目经理", "产品经理", "销售总监", "投资人(VC/PE)", "市场总监(CMO)", "创业者/CEO", "增长黑客", "商务拓展(BD)", "投资银行家(IBD)", "律师", "制片人", "公关总监"]
+            },
+            C: {
+                title: "秩序守护者",
+                emoji: "📋",
+                image: "https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/1c31f7005f2342eeac04c6b22e1d8273~tplv-a9rns2rl98-image.image?rcl=20251022150426DF476FCA9130B8CA694E&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1763708796&x-signature=5KVvptatwV1ZtXvYYNYImSn2HjQ%3D",
+                quote: "你是严谨细致的规划者和执行者，在清晰的规则和秩序中能发挥最大价值，是系统正常运转的保障。",
+                keywords: ["精确", "条理", "尽责"],
+                strengths: [
+                    "注重细节：你能发现别人看不到的错误和疏漏，确保工作质量。",
+                    "强大的组织能力：你擅长整理信息、归档文件、制定计划，让一切井井有条。",
+                    "高度的责任心：你会一丝不苟地遵守流程和规定，是可靠的合作伙伴。"
+                ],
+                tips: [
+                    "世界总在变化，要提升自己对模糊性和不确定性的容忍度。试着在规则之外寻找更优的解决方案。",
+                    "不要害怕改变和创新，主动学习新技能，能让你在稳定的基础上获得更多机会。"
+                ],
+                fields: "金融财会、行政、质量管理、数据处理、法律",
+                jobs: ["会计", "审计", "法务", "行政经理", "数据录入员", "档案管理员", "精算师", "财务分析师", "风控专员", "税务顾问", "数据库管理员(DBA)", "软件测试工程师(QA)", "信息安全分析师", "合同管理员", "物流经理", "薪酬绩效专员"]
+            }
+        };
+
+        // 全局变量
+        let currentQuestionIndex = 0;
+        const userAnswers = {};
+        const scores = { R: 0, I: 0, A: 0, S: 0, E: 0, C: 0 };
+
+        // DOM 元素
+        const landingPage = document.getElementById('landing-page');
+        const questionPage = document.getElementById('question-page');
+        const resultPage = document.getElementById('result-page');
+        const startTestBtn = document.getElementById('start-test');
+        const prevQuestionBtn = document.getElementById('prev-question');
+        const nextQuestionBtn = document.getElementById('next-question');
+        const restartTestBtn = document.getElementById('restart-test');
+        const followXhsBtn = document.getElementById('follow-xhs');
+        const saveImageBtn = document.getElementById('save-image');
+        const questionText = document.getElementById('question-text');
+        const questionDescription = document.getElementById('question-description');
+        const optionsContainer = document.getElementById('options-container');
+        const currentQuestionSpan = document.getElementById('current-question');
+        const progressPercentageSpan = document.getElementById('progress-percentage');
+        const progressBarFill = document.getElementById('progress-bar-fill');
+
+        // 初始化
+        function init() {
+            // 绑定事件
+            startTestBtn.addEventListener('click', startTest);
+            prevQuestionBtn.addEventListener('click', goToPrevQuestion);
+            nextQuestionBtn.addEventListener('click', goToNextQuestion);
+            restartTestBtn.addEventListener('click', restartTest);
+            followXhsBtn.addEventListener('click', followXhs);
+            saveImageBtn.addEventListener('click', saveImage);
+        }
+
+        // 开始测试
+        function startTest() {
+            landingPage.classList.add('hidden');
+            questionPage.classList.remove('hidden');
+            showQuestion(0);
+        }
+
+        // 显示问题
+        function showQuestion(index) {
+            const question = questions[index];
+            questionText.textContent = `${question.id}. ${question.text}`;
+            questionDescription.textContent = question.description;
+            
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, i) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = userAnswers[question.id] === i ? 'option-card selected' : 'option-card';
+                
+                optionDiv.innerHTML = `
+                    <div class="option-radio w-5 h-5 rounded-full border-2 border-gray-600 flex items-center justify-center mr-3 mt-0.5">
+                        <div class="option-radio-dot w-3 h-3 rounded-full bg-white ${userAnswers[question.id] === i ? '' : 'hidden'}"></div>
+                    </div>
+                    <div class="option-text text-gray-300">${option.text}</div>
+                `;
+                
+                optionDiv.addEventListener('click', () => selectOption(question.id, i, option.type));
+                optionsContainer.appendChild(optionDiv);
+            });
+            
+            currentQuestionSpan.textContent = index + 1;
+            const progressPercentage = Math.round(((index + 1) / questions.length) * 100);
+            progressPercentageSpan.textContent = `${progressPercentage}%`;
+            progressBarFill.style.width = `${progressPercentage}%`;
+            
+            // 更新导航按钮状态
+            prevQuestionBtn.disabled = index === 0;
+            prevQuestionBtn.classList.toggle('opacity-50', index === 0);
+            prevQuestionBtn.classList.toggle('cursor-not-allowed', index === 0);
+            
+            // 更新下一题按钮文本
+            const nextBtnText = index === questions.length - 1 ? '查看结果' : '下一题';
+            nextQuestionBtn.querySelector('.btn-primary-inner span').innerHTML = `${nextBtnText}<i class="fa fa-arrow-right ml-2"></i>`;
+        }
+
+        // 选择选项
+        function selectOption(questionId, optionIndex, optionType) {
+            userAnswers[questionId] = optionIndex;
+            
+            // 更新选中状态
+            const options = optionsContainer.querySelectorAll('.option-card');
+            options.forEach((option, i) => {
+                if (i === optionIndex) {
+                    option.classList.add('selected');
+                    option.querySelector('.option-radio-dot').classList.remove('hidden');
+                } else {
+                    option.classList.remove('selected');
+                    option.querySelector('.option-radio-dot').classList.add('hidden');
+                }
+            });
+            
+            // 更新分数
+            scores[optionType]++;
+        }
+
+        // 上一题
+        function goToPrevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                showQuestion(currentQuestionIndex);
+            }
+        }
+
+        // 下一题
+        function goToNextQuestion() {
+            // 检查是否选择了选项
+            if (userAnswers[questions[currentQuestionIndex].id] === undefined) {
+                alert('请选择一个选项');
+                return;
+            }
+            
+            if (currentQuestionIndex < questions.length - 1) {
+                currentQuestionIndex++;
+                showQuestion(currentQuestionIndex);
+            } else {
+                showResult();
+            }
+        }
+
+        // 显示结果
+        function showResult() {
+            // 计算得分最高的三个类型
+            const sortedTypes = Object.keys(scores).sort((a, b) => scores[b] - scores[a]);
+            const topThreeTypes = sortedTypes.slice(0, 3);
+            const dominantType = topThreeTypes[0];
+            const userCode = topThreeTypes.join('');
+            
+            // 获取结果数据
+            const result = results[dominantType];
+            
+            // 更新结果海报
+            document.getElementById('personality-image').src = result.image;
+            document.getElementById('personality-title').textContent = `${result.title} ${result.emoji}`;
+            document.getElementById('personality-code').textContent = `你的代码: ${userCode}`;
+            document.getElementById('personality-quote').textContent = result.quote;
+            
+            // 更新关键词
+            document.getElementById('keyword-1').textContent = result.keywords[0];
+            document.getElementById('keyword-2').textContent = result.keywords[1];
+            document.getElementById('keyword-3').textContent = result.keywords[2];
+            
+            // 更新职场超能力
+            const strengthsList = document.getElementById('strengths-list');
+            strengthsList.innerHTML = '';
+            result.strengths.forEach(strength => {
+                const li = document.createElement('li');
+                li.textContent = strength;
+                strengthsList.appendChild(li);
+            });
+            
+            // 更新成长小贴士
+            const tipsList = document.getElementById('tips-list');
+            tipsList.innerHTML = '';
+            result.tips.forEach(tip => {
+                const li = document.createElement('li');
+                li.textContent = tip;
+                tipsList.appendChild(li);
+            });
+            
+            // 更新职业领域
+            document.getElementById('career-fields').textContent = result.fields;
+            
+            // 更新岗位标签
+            const jobTags = document.getElementById('job-tags');
+            jobTags.innerHTML = '';
+            // 随机选择6个岗位显示
+            const shuffledJobs = [...result.jobs].sort(() => 0.5 - Math.random());
+            const selectedJobs = shuffledJobs.slice(0, 6);
+            
+            selectedJobs.forEach(job => {
+                const span = document.createElement('span');
+                span.className = 'px-3 py-1 bg-white/10 border border-gray-700 rounded-full text-sm text-gray-300';
+                span.textContent = job;
+                jobTags.appendChild(span);
+            });
+            
+            // 更新个性化代码解读
+            const typeNames = {
+                R: '现实型',
+                I: '研究型',
+                A: '艺术型',
+                S: '社会型',
+                E: '企业型',
+                C: '事务型'
+            };
+            
+            const typeTitles = {
+                R: '动手实干家',
+                I: '智慧探寻者',
+                A: '灵感创造家',
+                S: '热情赋能者',
+                E: '天生领导者',
+                C: '秩序守护者'
+            };
+            
+            let codeInterpretation = `你的主导人格是 <strong class="text-white">${typeNames[dominantType]}</strong>，这让你成为一个天生的 <strong class="text-white">${typeTitles[dominantType]}</strong>。`;
+            
+            if (topThreeTypes.length > 1) {
+                codeInterpretation += ` 同时，你的性格中还融合了 <strong class="text-white">${typeNames[topThreeTypes[1]]}</strong> 的特点和 <strong class="text-white">${typeNames[topThreeTypes[2]]}</strong> 的特质。`;
+            }
+            
+            codeInterpretation += ` 这意味着，你不仅${result.strengths[0].split('：')[1]}，更擅长${results[topThreeTypes[1]].strengths[0].split('：')[1]}，非常适合成为一名优秀的${result.jobs[0]}、${result.jobs[1]}或${result.jobs[2]}！`;
+            
+            document.getElementById('code-interpretation').innerHTML = codeInterpretation;
+            
+            // 显示结果页
+            questionPage.classList.add('hidden');
+            resultPage.classList.remove('hidden');
+        }
+
+        // 保存图片
+        function saveImage() {
+            const resultPoster = document.getElementById('result-poster');
+            
+            // 显示加载状态
+            saveImageBtn.querySelector('.btn-secondary-inner span').innerHTML = '<i class="fa fa-spinner fa-spin mr-2"></i>正在生成图片...';
+            saveImageBtn.disabled = true;
+            
+            html2canvas(resultPoster, { 
+                backgroundColor: null,
+                scale: 2
+            }).then(canvas => {
+                // 创建下载链接
+                const link = document.createElement('a');
+                link.download = `职场人格图鉴_${document.getElementById('personality-title').textContent}.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+                
+                // 恢复按钮状态
+                saveImageBtn.querySelector('.btn-secondary-inner span').innerHTML = '<i class="fa fa-download mr-2"></i>保存结果';
+                saveImageBtn.disabled = false;
+                
+                // 显示成功提示
+                alert('图片已保存到相册！');
+            });
+        }
+
+        // 关注小红书
+        function followXhs() {
+            // 跳转到指定的小红书链接
+            window.location.href = 'https://xhslink.com/m/7tqA40NMq3M';
+        }
+
+        // 重新测试
+        function restartTest() {
+            // 重置状态
+            currentQuestionIndex = 0;
+            Object.keys(userAnswers).forEach(key => delete userAnswers[key]);
+            Object.keys(scores).forEach(key => scores[key] = 0);
+            
+            // 返回答题页
+            resultPage.classList.add('hidden');
+            questionPage.classList.remove('hidden');
+            showQuestion(0);
+        }
+
+        // 分享功能
+        function initShare() {
+            const shareButton = document.getElementById('share-button');
+            const shareModal = document.getElementById('share-modal');
+            const closeShareModal = document.getElementById('close-share-modal');
+            const shareOptions = document.querySelectorAll('.share-option');
+            
+            // 打开分享弹窗
+            shareButton.addEventListener('click', () => {
+                shareModal.classList.remove('hidden');
+            });
+            
+            // 关闭分享弹窗
+            closeShareModal.addEventListener('click', () => {
+                shareModal.classList.add('hidden');
+            });
+            
+            // 点击分享选项
+            shareOptions.forEach(option => {
+                option.addEventListener('click', () => {
+                    const platform = option.dataset.platform;
+                    shareToPlatform(platform);
+                });
+            });
+        }
+        
+        // 分享到指定平台
+        function shareToPlatform(platform) {
+            const shareModal = document.getElementById('share-modal');
+            const personalityTitle = document.getElementById('personality-title').textContent;
+            const personalityCode = document.getElementById('personality-code').textContent;
+            
+            // 分享文案
+            const shareText = `我在「你的职场人格图鉴」测试中是${personalityTitle} ${personalityCode}，快来测测你的职场人格类型吧！`;
+            
+            // 分享链接（这里使用当前页面URL）
+            const shareUrl = window.location.href;
+            
+            try {
+                switch(platform) {
+                    case 'wechat':
+                        // 微信分享需要通过微信JS-SDK，这里只是模拟
+                        alert('请打开微信，使用"扫一扫"扫描下方二维码或在微信内打开链接进行分享');
+                        break;
+                    case 'weibo':
+                        // 微博分享
+                        window.open(`http://service.weibo.com/share/share.php?url=${encodeURIComponent(shareUrl)}&title=${encodeURIComponent(shareText)}`, '_blank');
+                        break;
+                    case 'qq':
+                        // QQ分享
+                        window.open(`https://connect.qq.com/widget/shareqq/index.html?url=${encodeURIComponent(shareUrl)}&title=${encodeURIComponent(shareText)}`, '_blank');
+                        break;
+                    case 'link':
+                        // 复制链接
+                        navigator.clipboard.writeText(shareUrl).then(() => {
+                            alert('链接已复制到剪贴板！');
+                        }).catch(err => {
+                            console.error('无法复制链接: ', err);
+                            alert('复制失败，请手动复制链接: ' + shareUrl);
+                        });
+                        break;
+                }
+                
+                // 关闭分享弹窗
+                shareModal.classList.add('hidden');
+            } catch (error) {
+                console.error('分享失败: ', error);
+                alert('分享失败，请稍后再试');
+                shareModal.classList.add('hidden');
+            }
+        }
+
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', () => {
+            init();
+            initShare();
+        });
+    </script>
+
+
+</body></html>
